@@ -14,11 +14,9 @@ return new class extends Migration
         Schema::create('commands', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('ligne_de_commands_id')->constrained()->onDelete('cascade')->unique();
             $table->foreignId('panier_id')->constrained('paniers')->onDelete('cascade');
             $table->decimal('total_price', 8, 2);
             $table->string('status')->default('pending');
-            
             $table->timestamps();
         });
     }

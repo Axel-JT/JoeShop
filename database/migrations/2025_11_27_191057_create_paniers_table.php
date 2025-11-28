@@ -14,9 +14,6 @@ return new class extends Migration
         Schema::create('paniers', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('product_id')->constrained()->onDelete('cascade');
-            $table->decimal('price', 8, 2);
-            $table->integer('quantity')->default(1);
             $table->timestamps();
         });
     }

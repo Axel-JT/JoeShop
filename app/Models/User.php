@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Panier;
 use App\Models\Command;
+use App\Models\Product;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -48,13 +49,12 @@ class User extends Authenticatable
         ];
     }
 
-    public function commands()
-    {
-        return $this->belongsTo(Command::class);
-    }
 
-    public function paniers()
-    {
-        return $this->belongsTo(Panier::class);
-    }
+   public function products()
+{
+    return $this->belongsToMany(Product::class, 'panier', 'user_id', 'product_id')
+        ->withPivot('quantity')
+        ->withTimestamps();
+}
+    
 }

@@ -12,9 +12,7 @@ class Command extends Model
     use HasFactory;
     protected $fillable = [
         'user_id',
-        'product_id',
         'total_price',
-        'quantity',
         'status',
     ];
 
@@ -23,8 +21,8 @@ class Command extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function commandes()
+    public function ligneDeCommandes()
     {
-        return $this->hasMany(Command::class);
+        return $this->hasMany(LigneDeCommande::class);
     }
 }

@@ -13,9 +13,7 @@ class Panier extends Model
 
     protected $fillable = [   
         'user_id',
-        'product_id',
-        'price',
-        'quantity',
+      
     ];
 
      public function user()
