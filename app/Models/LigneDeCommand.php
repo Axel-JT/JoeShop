@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Command;
 use App\Models\Product;
+use App\Models\LigneDeCommand;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -12,8 +13,8 @@ class LigneDeCommand extends Model
     use HasFactory;
 
     protected $fillable = [
-        'command_id',
-        'product_id',
+        'commands_id',
+        'products_id',
         'price',
         'quantity',
     ];

@@ -5,24 +5,19 @@ namespace App\Models;
 use App\Models\User;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Panier extends Model
+class Cart extends Model
 {
-    use HasFactory;
+    //
+    protected $fillable = ['user_id', 'product_id', 'quantity', 'price'];
 
-    protected $fillable = [   
-        'user_id',
-      
-    ];
-
-     public function user()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
-    public function products()
+
+    public function product()
     {
         return $this->belongsTo(Product::class);
-    }
-
+    }           
 }
